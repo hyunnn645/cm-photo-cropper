@@ -15,7 +15,7 @@
         /* 기본 스타일 및 모바일 터치 최적화 */
         body {
             font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #E5E5EA; /* iOS 라이트 모드 편집 배경톤 */
+            background-color: #E5E5EA;
             color: #1C1C1E;
             overscroll-behavior: none;
             user-select: none;
@@ -23,15 +23,7 @@
             touch-action: none;
         }
 
-        /* 다크 모드 자동 감지 지원 (선택적) */
-        @media (prefers-color-scheme: dark) {
-            body.dark-auto {
-                background-color: #000000;
-                color: #F2F2F7;
-            }
-        }
-
-        /* 가로 스크롤바 숨기기 (프리셋 영역) */
+        /* 가로 스크롤바 숨기기 */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -60,7 +52,7 @@
             background-color: #F2C200;
         }
 
-        /* 자르기 프레임 모서리 L자 핸들 (첨부 이미지 스타일 재현) */
+        /* 자르기 프레임 모서리 L자 핸들 */
         .crop-corner {
             position: absolute;
             width: 18px;
@@ -126,19 +118,19 @@
     <!-- 숨겨진 파일 입력창 -->
     <input type="file" id="fileInput" accept="image/*" class="hidden">
 
-    <!-- 1. 상단 네비게이션 및 도구 바 (iOS 편집 상단 UI 스타일) -->
+    <!-- 1. 상단 네비게이션 및 도구 바 -->
     <header class="w-full max-w-4xl mx-auto pt-3 px-4 flex flex-col gap-2.5 z-30 shrink-0">
-        <!-- 최상단: 취소 / 규격 정보 배지 / 완료 -->
+        <!-- 최상단: 새 사진 / 규격 및 출력 픽셀 배지 / 완료 -->
         <div class="flex items-center justify-between">
             <button id="btnResetOrUpload" class="ios-pill px-4 py-1.5 rounded-full text-sm font-semibold text-gray-800 active:scale-95 transition">
                 새 사진
             </button>
 
-            <!-- 현재 규격 및 300DPI 픽셀 안내 배지 -->
+            <!-- 현재 규격 및 실제 출력 픽셀 배지 -->
             <div id="specBadge" class="px-3 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-medium text-gray-700 flex items-center gap-1.5">
                 <span id="badgeCmText" class="font-bold text-gray-900">3.5 × 4.5 cm</span>
                 <span class="text-gray-400">|</span>
-                <span id="badgePxText" class="text-[11px] text-gray-500">413×531px</span>
+                <span id="badgePxText" class="text-[11px] text-gray-600 font-semibold">원본 화질</span>
             </div>
 
             <button id="btnSave" disabled class="ios-done-btn px-5 py-1.5 rounded-full text-sm font-bold disabled:opacity-40 disabled:pointer-events-none">
@@ -148,10 +140,9 @@
 
         <!-- 두번째 줄: 좌우 반전, 90도 회전 / 자동 맞춤 / 가이드선 토글, 초기화 -->
         <div id="topToolsBar" class="flex items-center justify-between opacity-40 pointer-events-none transition-opacity duration-200">
-            <!-- 좌측: 좌우반전 & 회전 알약 그룹 -->
+            <!-- 좌측: 좌우반전 & 회전 -->
             <div class="ios-pill rounded-full px-1.5 py-1 flex items-center gap-1">
                 <button id="btnFlipH" title="좌우 반전" class="p-2 rounded-full hover:bg-gray-100 active:bg-gray-200 transition text-gray-800">
-                    <!-- 좌우 반전 아이콘 -->
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3v18"/>
                         <path d="M8 7l-5 10h5V7z"/>
@@ -159,7 +150,6 @@
                     </svg>
                 </button>
                 <button id="btnRotate" title="90도 회전" class="p-2 rounded-full hover:bg-gray-100 active:bg-gray-200 transition text-gray-800">
-                    <!-- 회전 아이콘 -->
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
                         <path d="M21 3v5h-5"/>
@@ -167,7 +157,7 @@
                 </button>
             </div>
 
-            <!-- 중앙: 꽉 채우기(자동) 버튼 -->
+            <!-- 중앙: 맞춤 버튼 -->
             <button id="btnAutoFit" class="px-3 py-1 rounded-lg border border-gray-400/60 bg-white/50 text-xs font-semibold text-gray-700 active:scale-95 transition flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
@@ -175,10 +165,9 @@
                 <span>맞춤</span>
             </button>
 
-            <!-- 우측: 그리드 가이드 & 초기화 알약 그룹 -->
+            <!-- 우측: 그리드 가이드 & 초기화 -->
             <div class="ios-pill rounded-full px-1.5 py-1 flex items-center gap-1">
                 <button id="btnGridToggle" title="3분할 가이드선" class="p-2 rounded-full bg-gray-900 text-white transition">
-                    <!-- 그리드 아이콘 -->
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="3" width="18" height="18" rx="2"/>
                         <line x1="9" y1="3" x2="9" y2="21"/>
@@ -197,7 +186,7 @@
     <!-- 2. 중앙 메인 캔버스 및 자르기 프레임 영역 -->
     <main id="workspace" class="relative flex-1 w-full flex items-center justify-center overflow-hidden my-2 px-4">
         
-        <!-- 초기 업로드 안내 카드 (사진이 없을 때 표시) -->
+        <!-- 초기 업로드 안내 카드 -->
         <div id="uploadPrompt" class="w-full max-w-md bg-white/90 backdrop-blur-md rounded-3xl p-8 shadow-lg border border-white flex flex-col items-center text-center cursor-pointer hover:bg-white transition z-20">
             <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4 shadow-inner">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -206,21 +195,19 @@
             </div>
             <h2 class="text-lg font-bold text-gray-900 mb-1">사진을 선택하거나 끌어다 놓으세요</h2>
             <p class="text-xs text-gray-500 mb-5 leading-relaxed">
-                여권사진(3.5×4.5cm), 증명사진, 포토카드 등<br>원하는 cm 규격에 맞춰 300DPI 고화질로 자를 수 있습니다.
+                여권사진(3.5×4.5cm), 증명사진, 포토카드 등<br>원하는 cm 비율로 <strong>원본 화질 손실 없이</strong> 자를 수 있습니다.
             </p>
             <span class="px-5 py-2.5 rounded-full bg-gray-900 text-white text-sm font-semibold shadow-md">
                 앨범에서 사진 선택
             </span>
         </div>
 
-        <!-- 인터랙티브 자르기 뷰포트 (사진 로드 후 활성화) -->
+        <!-- 인터랙티브 자르기 뷰포트 -->
         <div id="editorStage" class="hidden relative w-full h-full flex items-center justify-center">
-            <!-- 실제 렌더링 캔버스 (배경 전체 영역을 차지하며 어두운 마스크와 이미지를 그림) -->
             <canvas id="editorCanvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
 
-            <!-- 자르기 프레임 시각적 오버레이 (캔버스 좌표와 동기화됨) -->
+            <!-- 자르기 프레임 시각적 오버레이 -->
             <div id="cropOverlayBox" class="pointer-events-none absolute border border-black/70 shadow-[0_0_0_9999px_rgba(229,229,234,0.72)] transition-all duration-75">
-                <!-- iOS 스타일 검은색 L자 모서리 및 엣지 핸들 -->
                 <div class="crop-corner tl"></div>
                 <div class="crop-corner tr"></div>
                 <div class="crop-corner bl"></div>
@@ -230,7 +217,7 @@
                 <div class="crop-edge-v left-[-2px]"></div>
                 <div class="crop-edge-v right-[-2px]"></div>
 
-                <!-- 3분할 그리드선 (드래그 중이거나 토글 활성화 시 표시) -->
+                <!-- 3분할 그리드선 -->
                 <div id="gridLines" class="w-full h-full grid grid-cols-3 grid-rows-3 transition-opacity duration-200">
                     <div class="border-r border-b border-white/60"></div>
                     <div class="border-r border-b border-white/60"></div>
@@ -243,7 +230,7 @@
                     <div></div>
                 </div>
 
-                <!-- 여권/증명사진 얼굴 가이드 (3.5x4.5 또는 3.0x4.0일 때 은은하게 표시) -->
+                <!-- 여권/증명사진 얼굴 가이드 -->
                 <div id="faceGuide" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div class="w-[62%] h-[68%] -mt-[4%] rounded-[50%] border border-dashed border-amber-400/80 flex flex-col items-center justify-between py-2">
                         <span class="text-[9px] font-medium text-amber-200 bg-black/40 px-1.5 rounded">정수리</span>
@@ -254,10 +241,10 @@
         </div>
     </main>
 
-    <!-- 3. 하단 컨트롤 패널 (가로/세로 방향 전환, CM 입력, 프리셋 스크롤, 줌 슬라이더) -->
+    <!-- 3. 하단 컨트롤 패널 -->
     <footer class="w-full max-w-4xl mx-auto pb-4 px-4 flex flex-col gap-2.5 z-30 shrink-0">
         
-        <!-- 줌(확대/축소) 미세 조절 슬라이더 (사진 로드 후 표시) -->
+        <!-- 줌(확대/축소) 미세 조절 슬라이더 -->
         <div id="zoomControlBar" class="hidden items-center justify-center gap-3 px-6 max-w-md mx-auto w-full">
             <button id="btnZoomOut" class="text-gray-600 hover:text-black p-1">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14"/></svg>
@@ -269,7 +256,7 @@
             <span id="zoomPercentText" class="text-[11px] font-semibold text-gray-600 w-10 text-right">100%</span>
         </div>
 
-        <!-- 방향 전환(세로/가로 아이콘) & 직접 cm 입력 박스 (첨부 이미지의 세로/가로 아이콘 배치 참고) -->
+        <!-- 방향 전환 & 직접 cm 입력 박스 -->
         <div class="flex flex-wrap items-center justify-center gap-3">
             <!-- 세로 / 가로 비율 스왑 버튼 그룹 -->
             <div class="flex items-center gap-1.5 bg-white/70 px-2 py-1 rounded-xl border border-black/5">
@@ -281,7 +268,7 @@
                 </button>
             </div>
 
-            <!-- CM 직접 입력 인풋 (가로 × 세로) -->
+            <!-- CM 직접 입력 인풋 -->
             <div class="ios-pill px-3 py-1.5 rounded-2xl flex items-center gap-2 border border-black/5">
                 <label class="flex items-center gap-1 text-xs font-semibold text-gray-600">
                     <span>가로</span>
@@ -298,32 +285,46 @@
             </div>
         </div>
 
-        <!-- 규격 프리셋 가로 스크롤 목록 (iOS 하단 비율 텍스트 바 스타일) -->
+        <!-- 규격 프리셋 가로 스크롤 목록 -->
         <div id="presetList" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 justify-start md:justify-center">
             <!-- JS에서 동적으로 프리셋 버튼 생성 -->
         </div>
 
-        <!-- 하단 탭바 장식 및 인쇄 안내 (iOS 하단 알약 탭 스타일) -->
+        <!-- 사용자 조절 모드 전용 DPI 선택 바 (사용자 조절 선택 시에만 표시) -->
+        <div id="customDpiBar" class="hidden items-center justify-center gap-2 px-3 py-1.5 rounded-2xl bg-white/85 border border-black/5 max-w-md mx-auto w-full">
+            <span class="text-[11px] font-bold text-gray-600">해상도(DPI):</span>
+            <button type="button" data-dpi="150" class="dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">150</button>
+            <button type="button" data-dpi="300" class="dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-900 text-white transition">300</button>
+            <button type="button" data-dpi="600" class="dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">600</button>
+            <input type="number" id="inputCustomDpi" value="300" min="72" max="1200" step="1"
+                class="w-16 px-2 py-1 text-center font-bold text-gray-900 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs">
+        </div>
+
+        <!-- 하단 화질 모드 전환 바: 원본 / 사용자 조절 -->
         <div class="flex items-center justify-center">
-            <div class="ios-pill rounded-full px-5 py-2 flex items-center gap-6 text-[11px] font-semibold text-gray-500">
-                <div class="flex flex-col items-center text-gray-900 relative">
-                    <span class="w-1 h-1 rounded-full bg-amber-400 mb-0.5"></span>
-                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
-                        <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
-                    </svg>
-                    <span>CM 자르기</span>
+            <div class="ios-pill rounded-full p-1.5 flex items-center gap-2 text-xs font-semibold border border-black/5">
+                <!-- 세그먼트 토글 버튼 -->
+                <div class="flex items-center bg-gray-200/80 rounded-full p-0.5">
+                    <button id="btnModeOriginal" class="px-3.5 py-1.5 rounded-full bg-gray-900 text-white font-bold text-xs shadow-sm transition">
+                        원본
+                    </button>
+                    <button id="btnModeCustom" class="px-3.5 py-1.5 rounded-full text-gray-600 hover:text-gray-900 font-bold text-xs transition">
+                        사용자 조절
+                    </button>
                 </div>
-                <div class="h-6 w-[1px] bg-gray-200"></div>
-                <div class="flex flex-col items-start text-left">
-                    <span class="text-gray-800 font-bold">300 DPI 인쇄 화질</span>
-                    <span id="printInfoText" class="text-[10px] text-gray-500">출력 크기: 413 × 531 px</span>
+
+                <div class="h-5 w-[1px] bg-gray-200"></div>
+
+                <!-- 현재 모드 및 실제 출력 픽셀 안내 -->
+                <div class="flex flex-col items-start text-left pr-2">
+                    <span id="qualityModeTitle" class="text-gray-900 font-bold text-[11px]">원본 화질 유지 (무손실)</span>
+                    <span id="printInfoText" class="text-[10px] text-gray-500">사진을 불러오면 크기가 표시됩니다</span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- 저장 완료 / 안내 토스트 메시지 박스 (alert 대신 사용) -->
+    <!-- 토스트 메시지 박스 -->
     <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
         <div class="bg-gray-900/90 backdrop-blur-md text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -331,17 +332,17 @@
         </div>
     </div>
 
-    <!-- 이미지 저장 미리보기 모달 (모바일 사진 앱 저장/공유 및 PC 다운로드 지원) -->
+    <!-- 이미지 저장 미리보기 모달 -->
     <div id="saveModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl flex flex-col items-center text-center animate-[fadeIn_0.2s_ease-out]">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl flex flex-col items-center text-center">
             <div class="w-full flex justify-between items-center mb-3">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800" id="modalSpecLabel">3.5 × 4.5 cm (300 DPI)</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800" id="modalSpecLabel">3.5 × 4.5 cm (원본 화질)</span>
                 <button id="btnCloseModal" class="p-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <!-- 결과 이미지 미리보기 (모바일에서 길게 눌러 사진 앱 저장도 가능) -->
+            <!-- 결과 이미지 미리보기 -->
             <div class="w-full bg-gray-100 rounded-2xl p-3 mb-3 flex items-center justify-center max-h-[45vh] overflow-hidden border border-gray-200">
                 <img id="resultPreviewImg" src="" alt="자른 결과 이미지" class="max-h-[40vh] w-auto object-contain shadow-md rounded">
             </div>
@@ -351,7 +352,7 @@
             </p>
 
             <div class="w-full flex flex-col gap-2">
-                <!-- 모바일 Web Share API 버튼 (지원 기기에서 노출) -->
+                <!-- 모바일 Web Share API 버튼 -->
                 <button id="btnNativeShare" class="hidden w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-black font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -359,12 +360,12 @@
                     <span>사진 앱에 저장 / 공유</span>
                 </button>
 
-                <!-- 파일 다운로드 버튼 -->
+                <!-- 무손실 PNG 파일 다운로드 버튼 -->
                 <button id="btnDownloadFile" class="w-full py-3 rounded-2xl bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
-                    <span>고화질 JPG 파일 저장</span>
+                    <span>무손실 PNG 파일 저장</span>
                 </button>
             </div>
         </div>
@@ -372,10 +373,10 @@
 
     <script>
         /**
-         * CM 규격 사진 자르기 스튜디오 - 핵심 애플리케이션 로직
-         * 1 inch = 2.54 cm, 인쇄 표준 해상도 = 300 DPI
+         * CM 규격 사진 자르기 스튜디오
+         * - 원본 모드: 원본 이미지 픽셀 해상도를 리샘플링(강제 축소/확대) 없이 1:1 비율 그대로 크롭
+         * - 사용자 조절 모드: 사용자가 지정한 DPI(150/300/600 등)에 맞춰 실물 cm 픽셀로 출력
          */
-        const DPI = 300;
         const CM_TO_INCH = 1 / 2.54;
 
         // 규격 프리셋 정의
@@ -397,15 +398,17 @@
             activePresetId: 'passport',
             widthCm: 3.5,
             heightCm: 4.5,
-            // 이미지 변환 상태 (자르기 프레임 중심 기준 상대 좌표 및 배율)
+            // 화질 모드: 'original' (원본 그대로) | 'custom' (사용자 조절 DPI)
+            qualityMode: 'original',
+            customDpi: 300,
+            // 이미지 변환 상태
             offsetX: 0,
             offsetY: 0,
             scale: 1,
-            baseScale: 1, // 자르기 프레임을 꽉 채우는 최소 기본 배율
-            rotation: 0,  // 0, 90, 180, 270
+            baseScale: 1,
+            rotation: 0,
             flipH: false,
             showGrid: true,
-            // 자르기 프레임의 화면상 픽셀 크기 및 위치
             cropRect: { x: 0, y: 0, width: 200, height: 260 },
             // 포인터/터치 제스처 상태
             isDragging: false,
@@ -436,6 +439,12 @@
             badgeCmText: document.getElementById('badgeCmText'),
             badgePxText: document.getElementById('badgePxText'),
             printInfoText: document.getElementById('printInfoText'),
+            qualityModeTitle: document.getElementById('qualityModeTitle'),
+            btnModeOriginal: document.getElementById('btnModeOriginal'),
+            btnModeCustom: document.getElementById('btnModeCustom'),
+            customDpiBar: document.getElementById('customDpiBar'),
+            inputCustomDpi: document.getElementById('inputCustomDpi'),
+            dpiPresetBtns: document.querySelectorAll('.dpi-preset-btn'),
             btnSave: document.getElementById('btnSave'),
             btnResetOrUpload: document.getElementById('btnResetOrUpload'),
             btnFlipH: document.getElementById('btnFlipH'),
@@ -457,18 +466,12 @@
             btnDownloadFile: document.getElementById('btnDownloadFile')
         };
 
-        /**
-         * 초기화 실행
-         */
         function init() {
             renderPresets();
             updateSpecUI();
             bindEvents();
         }
 
-        /**
-         * 토스트 알림 표시 (alert 대체)
-         */
         let toastTimer = null;
         function showToast(msg) {
             els.toastMessage.textContent = msg;
@@ -480,10 +483,28 @@
         }
 
         /**
-         * cm를 300 DPI 기준 픽셀로 변환
+         * 현재 설정(원본 모드 vs 사용자 조절 DPI)에 따른 실제 출력 픽셀 계산
          */
-        function cmToPixels(cm) {
-            return Math.round(cm * CM_TO_INCH * DPI);
+        function getOutputDimensions() {
+            const w = Math.max(0.1, parseFloat(state.widthCm) || 3.5);
+            const h = Math.max(0.1, parseFloat(state.heightCm) || 4.5);
+
+            if (state.qualityMode === 'original') {
+                if (!state.img) {
+                    return { width: 0, height: 0 };
+                }
+                // 화면 자르기 프레임 너비(cropRect.width)를 원본 이미지 1:1 픽셀 단위로 환산
+                const actualDisplayScale = state.baseScale * state.scale;
+                const origW = Math.max(1, Math.round(state.cropRect.width / actualDisplayScale));
+                const origH = Math.max(1, Math.round(state.cropRect.height / actualDisplayScale));
+                return { width: origW, height: origH };
+            } else {
+                const dpi = Math.max(10, parseInt(state.customDpi, 10) || 300);
+                return {
+                    width: Math.max(1, Math.round(w * CM_TO_INCH * dpi)),
+                    height: Math.max(1, Math.round(h * CM_TO_INCH * dpi))
+                };
+            }
         }
 
         /**
@@ -516,9 +537,10 @@
                         els.inputWidthCm.focus();
                     }
                     renderPresets();
-                    updateSpecUI();
                     if (state.img) {
                         recalculateLayout(true);
+                    } else {
+                        updateSpecUI();
                     }
                 });
                 els.presetList.appendChild(btn);
@@ -526,17 +548,29 @@
         }
 
         /**
-         * 규격 텍스트, 300DPI 픽셀 정보, 가로/세로 버튼 상태 업데이트
+         * 규격 텍스트, 출력 픽셀 정보, 화질 모드 UI 업데이트
          */
         function updateSpecUI() {
             const w = Math.max(0.1, parseFloat(state.widthCm) || 3.5);
             const h = Math.max(0.1, parseFloat(state.heightCm) || 4.5);
-            const pxW = cmToPixels(w);
-            const pxH = cmToPixels(h);
+            const dims = getOutputDimensions();
 
             els.badgeCmText.textContent = `${w} × ${h} cm`;
-            els.badgePxText.textContent = `${pxW}×${pxH}px`;
-            els.printInfoText.textContent = `출력 크기: ${pxW} × ${pxH} px`;
+
+            if (state.qualityMode === 'original') {
+                els.qualityModeTitle.textContent = '원본 화질 유지 (무손실)';
+                if (state.img && dims.width > 0) {
+                    els.badgePxText.textContent = `${dims.width}×${dims.height}px`;
+                    els.printInfoText.textContent = `원본 그대로: ${dims.width} × ${dims.height} px`;
+                } else {
+                    els.badgePxText.textContent = '원본 화질';
+                    els.printInfoText.textContent = '사진을 불러오면 크기가 표시됩니다';
+                }
+            } else {
+                els.qualityModeTitle.textContent = `사용자 조절 (${state.customDpi} DPI)`;
+                els.badgePxText.textContent = `${dims.width}×${dims.height}px`;
+                els.printInfoText.textContent = `조절 출력: ${dims.width} × ${dims.height} px`;
+            }
 
             // 세로/가로 아이콘 활성 상태 업데이트
             if (h >= w) {
@@ -557,6 +591,25 @@
         }
 
         /**
+         * 화질 모드(원본 / 사용자 조절) UI 토글
+         */
+        function setQualityMode(mode) {
+            state.qualityMode = mode;
+            if (mode === 'original') {
+                els.btnModeOriginal.className = 'px-3.5 py-1.5 rounded-full bg-gray-900 text-white font-bold text-xs shadow-sm transition';
+                els.btnModeCustom.className = 'px-3.5 py-1.5 rounded-full text-gray-600 hover:text-gray-900 font-bold text-xs transition';
+                els.customDpiBar.classList.add('hidden');
+                els.customDpiBar.classList.remove('flex');
+            } else {
+                els.btnModeCustom.className = 'px-3.5 py-1.5 rounded-full bg-gray-900 text-white font-bold text-xs shadow-sm transition';
+                els.btnModeOriginal.className = 'px-3.5 py-1.5 rounded-full text-gray-600 hover:text-gray-900 font-bold text-xs transition';
+                els.customDpiBar.classList.remove('hidden');
+                els.customDpiBar.classList.add('flex');
+            }
+            updateSpecUI();
+        }
+
+        /**
          * 이미지 파일 로드 처리
          */
         function handleImageFile(file) {
@@ -574,7 +627,6 @@
                     state.rotation = 0;
                     state.flipH = false;
                     
-                    // UI 전환
                     els.uploadPrompt.classList.add('hidden');
                     els.editorStage.classList.remove('hidden');
                     els.topToolsBar.classList.remove('opacity-40', 'pointer-events-none');
@@ -582,7 +634,6 @@
                     els.zoomControlBar.classList.add('flex');
                     els.btnSave.disabled = false;
 
-                    // 레이아웃 계산 및 자동 맞춤
                     requestAnimationFrame(() => {
                         recalculateLayout(true);
                     });
@@ -594,7 +645,6 @@
 
         /**
          * 캔버스 크기 및 자르기 프레임 영역 재계산
-         * @param {boolean} autoFit - true면 이미지를 프레임에 꽉 차게 초기화
          */
         function recalculateLayout(autoFit = false) {
             if (!state.img) return;
@@ -602,12 +652,10 @@
             const stageRect = els.editorStage.getBoundingClientRect();
             const dpr = window.devicePixelRatio || 1;
 
-            // 캔버스 해상도를 디바이스 픽셀 비율에 맞춰 선명하게 설정
             els.canvas.width = stageRect.width * dpr;
             els.canvas.height = stageRect.height * dpr;
             els.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // 자르기 프레임 비율 계산 (여유 패딩 확보)
             const padding = 24;
             const availW = Math.max(100, stageRect.width - padding * 2);
             const availH = Math.max(100, stageRect.height - padding * 2);
@@ -627,43 +675,36 @@
 
             state.cropRect = { x: frameX, y: frameY, width: frameW, height: frameH };
 
-            // HTML 자르기 프레임 오버레이 위치 동기화
             els.cropOverlayBox.style.left = `${frameX}px`;
             els.cropOverlayBox.style.top = `${frameY}px`;
             els.cropOverlayBox.style.width = `${frameW}px`;
             els.cropOverlayBox.style.height = `${frameH}px`;
 
-            // 회전을 고려한 원본 이미지의 유효 가로/세로 크기
             const isRotated90 = state.rotation % 180 !== 0;
             const effImgW = isRotated90 ? state.img.height : state.img.width;
             const effImgH = isRotated90 ? state.img.width : state.img.height;
 
-            // 자르기 프레임을 빈틈없이 덮는 최소 배율(Cover scale) 계산
             const scaleX = frameW / effImgW;
             const scaleY = frameH / effImgH;
             state.baseScale = Math.max(scaleX, scaleY);
 
             if (autoFit) {
-                state.scale = 1; // baseScale 대비 1.0배 (프레임에 꽉 참)
+                state.scale = 1;
                 state.offsetX = 0;
                 state.offsetY = 0;
                 updateZoomSliderUI();
             }
 
+            updateSpecUI();
             renderCanvas();
         }
 
-        /**
-         * 줌 슬라이더 및 퍼센트 텍스트 동기화
-         */
         function updateZoomSliderUI() {
             els.zoomSlider.value = state.scale;
             els.zoomPercentText.textContent = `${Math.round(state.scale * 100)}%`;
+            updateSpecUI();
         }
 
-        /**
-         * 메인 캔버스 렌더링 (이미지 변환 및 위치 그리기)
-         */
         function renderCanvas() {
             if (!state.img) return;
 
@@ -672,21 +713,15 @@
 
             ctx.clearRect(0, 0, stageRect.width, stageRect.height);
 
-            // 자르기 프레임의 중심점
             const centerX = state.cropRect.x + state.cropRect.width / 2;
             const centerY = state.cropRect.y + state.cropRect.height / 2;
-
             const actualScale = state.baseScale * state.scale;
 
             ctx.save();
-            // 프레임 중심 + 사용자 드래그 오프셋으로 이동
             ctx.translate(centerX + state.offsetX, centerY + state.offsetY);
-            // 회전 적용
             ctx.rotate((state.rotation * Math.PI) / 180);
-            // 좌우 반전 적용
             ctx.scale(state.flipH ? -actualScale : actualScale, actualScale);
 
-            // 이미지 중심 기준으로 그리기
             ctx.drawImage(
                 state.img,
                 -state.img.width / 2,
@@ -698,28 +733,25 @@
         }
 
         /**
-         * 300 DPI 고해상도 결과 이미지 생성 (오프스크린 캔버스)
+         * 결과 이미지 생성 (원본 1:1 무손실 또는 사용자 지정 DPI)
          */
         function generateCroppedImage() {
             if (!state.img) return null;
 
-            const outW = cmToPixels(state.widthCm);
-            const outH = cmToPixels(state.heightCm);
+            const dims = getOutputDimensions();
+            const outW = dims.width;
+            const outH = dims.height;
 
             const offCanvas = document.createElement('canvas');
             offCanvas.width = outW;
             offCanvas.height = outH;
             const offCtx = offCanvas.getContext('2d');
 
-            // JPG 저장 시 투명 배경 방지를 위해 흰색 배경 채우기
-            offCtx.fillStyle = '#FFFFFF';
-            offCtx.fillRect(0, 0, outW, outH);
-
-            // 고품질 이미지 보간 설정
             offCtx.imageSmoothingEnabled = true;
             offCtx.imageSmoothingQuality = 'high';
 
-            // 화면상 자르기 프레임 크기 대비 실제 출력 픽셀 비율
+            // 화면 자르기 프레임 대비 출력 캔버스 비율
+            // 원본 모드에서는 ratioToOutput * baseScale * scale === 1.0 이 되어 원본 픽셀 1:1 추출
             const ratioToOutput = outW / state.cropRect.width;
             const actualScale = state.baseScale * state.scale * ratioToOutput;
 
@@ -744,20 +776,22 @@
         }
 
         /**
-         * 완료 버튼 클릭 시 고해상도 이미지 생성 및 저장 모달 표시
+         * 완료 버튼 클릭 시 무손실 PNG 이미지 생성 및 저장 모달 표시
          */
         function handleCompleteAndSave() {
             const offCanvas = generateCroppedImage();
             if (!offCanvas) return;
 
-            const dataUrl = offCanvas.toDataURL('image/jpeg', 0.96);
+            const dims = getOutputDimensions();
+            const modeTag = state.qualityMode === 'original' ? '원본 화질' : `${state.customDpi} DPI`;
+            const dataUrl = offCanvas.toDataURL('image/png');
+            
             els.resultPreviewImg.src = dataUrl;
-            els.modalSpecLabel.textContent = `${state.widthCm} × ${state.heightCm} cm (${cmToPixels(state.widthCm)}×${cmToPixels(state.heightCm)}px)`;
+            els.modalSpecLabel.textContent = `${state.widthCm} × ${state.heightCm} cm (${dims.width}×${dims.height}px · ${modeTag})`;
 
-            // Blob 변환 및 Web Share API 지원 여부 확인
             offCanvas.toBlob((blob) => {
                 state.lastBlob = blob;
-                const file = new File([blob], `${state.fileName}_${state.widthCm}x${state.heightCm}cm.jpg`, { type: 'image/jpeg' });
+                const file = new File([blob], `${state.fileName}_${state.widthCm}x${state.heightCm}cm.png`, { type: 'image/png' });
                 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     els.btnNativeShare.classList.remove('hidden');
@@ -766,27 +800,20 @@
                 }
                 
                 els.saveModal.classList.remove('hidden');
-            }, 'image/jpeg', 0.96);
+            }, 'image/png');
         }
 
-        /**
-         * 이벤트 바인딩 (마우스, 터치 핀치줌/드래그, 입력창, 버튼)
-         */
         function bindEvents() {
-            // 파일 업로드 트리거
             els.uploadPrompt.addEventListener('click', () => els.fileInput.click());
             els.btnResetOrUpload.addEventListener('click', () => els.fileInput.click());
             els.fileInput.addEventListener('change', (e) => {
                 if (e.target.files && e.target.files[0]) {
                     handleImageFile(e.target.files[0]);
-                    e.target.value = ''; // 동일 파일 재선택 허용
+                    e.target.value = '';
                 }
             });
 
-            // 드래그 앤 드롭 업로드 지원
-            window.addEventListener('dragover', (e) => {
-                e.preventDefault();
-            });
+            window.addEventListener('dragover', (e) => e.preventDefault());
             window.addEventListener('drop', (e) => {
                 e.preventDefault();
                 if (e.dataTransfer.files && e.dataTransfer.files[0]) {
@@ -794,9 +821,40 @@
                 }
             });
 
-            // 윈도우 리사이즈 대응
             window.addEventListener('resize', () => {
                 if (state.img) recalculateLayout(false);
+            });
+
+            // 원본 / 사용자 조절 토글
+            els.btnModeOriginal.addEventListener('click', () => setQualityMode('original'));
+            els.btnModeCustom.addEventListener('click', () => setQualityMode('custom'));
+
+            // 사용자 조절 DPI 버튼 및 입력창
+            els.dpiPresetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dpi = parseInt(btn.dataset.dpi, 10);
+                    state.customDpi = dpi;
+                    els.inputCustomDpi.value = dpi;
+                    els.dpiPresetBtns.forEach(b => {
+                        b.className = parseInt(b.dataset.dpi, 10) === dpi
+                            ? 'dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-900 text-white transition'
+                            : 'dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition';
+                    });
+                    updateSpecUI();
+                });
+            });
+
+            els.inputCustomDpi.addEventListener('input', () => {
+                const dpi = parseInt(els.inputCustomDpi.value, 10);
+                if (dpi >= 10) {
+                    state.customDpi = dpi;
+                    els.dpiPresetBtns.forEach(b => {
+                        b.className = parseInt(b.dataset.dpi, 10) === dpi
+                            ? 'dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-900 text-white transition'
+                            : 'dpi-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition';
+                    });
+                    updateSpecUI();
+                }
             });
 
             // 가로/세로 cm 직접 입력
@@ -808,21 +866,24 @@
                     state.heightCm = h;
                     state.activePresetId = 'custom';
                     renderPresets();
-                    updateSpecUI();
-                    if (state.img) recalculateLayout(false);
+                    if (state.img) {
+                        recalculateLayout(false);
+                    } else {
+                        updateSpecUI();
+                    }
                 }
             };
             els.inputWidthCm.addEventListener('input', onCustomInput);
             els.inputHeightCm.addEventListener('input', onCustomInput);
 
-            // 세로/가로 방향 스왑 버튼
+            // 세로/가로 방향 스왑
             els.btnPortrait.addEventListener('click', () => {
                 if (state.widthCm > state.heightCm) {
                     [state.widthCm, state.heightCm] = [state.heightCm, state.widthCm];
                     els.inputWidthCm.value = state.widthCm;
                     els.inputHeightCm.value = state.heightCm;
-                    updateSpecUI();
                     if (state.img) recalculateLayout(false);
+                    else updateSpecUI();
                 }
             });
 
@@ -831,12 +892,12 @@
                     [state.widthCm, state.heightCm] = [state.heightCm, state.widthCm];
                     els.inputWidthCm.value = state.widthCm;
                     els.inputHeightCm.value = state.heightCm;
-                    updateSpecUI();
                     if (state.img) recalculateLayout(false);
+                    else updateSpecUI();
                 }
             });
 
-            // 상단 편집 도구 버튼들 (좌우 반전, 90도 회전, 자동 맞춤, 그리드, 초기화)
+            // 상단 편집 도구
             els.btnFlipH.addEventListener('click', () => {
                 if (!state.img) return;
                 state.flipH = !state.flipH;
@@ -919,7 +980,7 @@
                 renderCanvas();
             }, { passive: false });
 
-            // 모바일 터치 드래그 & 두 손가락 핀치 줌
+            // 모바일 터치 드래그 & 핀치 줌
             els.canvas.addEventListener('touchstart', (e) => {
                 if (!state.img) return;
                 if (e.touches.length === 1) {
@@ -950,28 +1011,24 @@
             }, { passive: false });
 
             els.canvas.addEventListener('touchend', (e) => {
-                if (e.touches.length < 2) {
-                    state.initialPinchDist = null;
-                }
-                if (e.touches.length === 0) {
-                    state.isDragging = false;
-                }
+                if (e.touches.length < 2) state.initialPinchDist = null;
+                if (e.touches.length === 0) state.isDragging = false;
             });
 
-            // 완료 및 모달 저장 액션
+            // 완료 및 저장 모달
             els.btnSave.addEventListener('click', handleCompleteAndSave);
             els.btnCloseModal.addEventListener('click', () => els.saveModal.classList.add('hidden'));
 
-            // 모바일 사진 앱 공유/저장 (Web Share API)
             els.btnNativeShare.addEventListener('click', async () => {
                 if (!state.lastBlob) return;
-                const fileName = `${state.fileName}_${state.widthCm}x${state.heightCm}cm.jpg`;
-                const file = new File([state.lastBlob], fileName, { type: 'image/jpeg' });
+                const suffix = state.qualityMode === 'original' ? 'original' : `${state.customDpi}dpi`;
+                const fileName = `${state.fileName}_${state.widthCm}x${state.heightCm}cm_${suffix}.png`;
+                const file = new File([state.lastBlob], fileName, { type: 'image/png' });
                 try {
                     await navigator.share({
                         files: [file],
                         title: 'CM 규격 자른 사진',
-                        text: `${state.widthCm}×${state.heightCm}cm (300DPI) 규격으로 편집된 사진입니다.`
+                        text: `${state.widthCm}×${state.heightCm}cm 규격으로 편집된 사진입니다.`
                     });
                 } catch (err) {
                     if (err.name !== 'AbortError') {
@@ -980,28 +1037,25 @@
                 }
             });
 
-            // 일반 파일 다운로드
             els.btnDownloadFile.addEventListener('click', () => {
                 if (!state.lastBlob) return;
+                const suffix = state.qualityMode === 'original' ? 'original' : `${state.customDpi}dpi`;
                 const url = URL.createObjectURL(state.lastBlob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `${state.fileName}_${state.widthCm}x${state.heightCm}cm_300dpi.jpg`;
+                a.download = `${state.fileName}_${state.widthCm}x${state.heightCm}cm_${suffix}.png`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showToast('고화질 이미지 파일이 저장되었습니다.');
+                showToast('무손실 PNG 파일이 저장되었습니다.');
             });
         }
 
         function getTouchDistance(t1, t2) {
-            const dx = t1.clientX - t2.clientX;
-            const dy = t1.clientY - t2.clientY;
-            return Math.hypot(dx, dy);
+            return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
         }
 
-        // 앱 시작
         window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
